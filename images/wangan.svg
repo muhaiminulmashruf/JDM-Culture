@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<rect width="600" height="400" fill="#0c1022"/>
+<g fill="#1a2140"><rect x="20" y="150" width="50" height="150"/><rect x="80" y="110" width="40" height="190"/><rect x="130" y="170" width="60" height="130"/><rect x="420" y="120" width="45" height="180"/><rect x="475" y="160" width="70" height="140"/><rect x="550" y="100" width="40" height="200"/></g>
+<path d="M0 300 Q300 220 600 300" fill="none" stroke="#8fa3d9" stroke-width="5"/>
+<g stroke="#8fa3d9" stroke-width="2"><line x1="150" y1="268" x2="150" y2="300"/><line x1="230" y1="252" x2="230" y2="300"/><line x1="300" y1="248" x2="300" y2="300"/><line x1="370" y1="252" x2="370" y2="300"/><line x1="450" y1="268" x2="450" y2="300"/></g>
+<rect x="0" y="300" width="600" height="20" fill="#2b3358"/>
+<g stroke-width="5" stroke-linecap="round"><line x1="40" y1="310" x2="260" y2="310" stroke="#ff2f3f"/><line x1="320" y1="310" x2="560" y2="310" stroke="#fff3b0"/></g>
+<rect x="0" y="320" width="600" height="80" fill="#060814"/>
+<g stroke="#ffcc00" stroke-opacity=".25" stroke-width="2"><line x1="40" y1="340" x2="560" y2="340"/><line x1="90" y1="360" x2="510" y2="360"/></g>
+</svg>

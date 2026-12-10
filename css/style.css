@@ -1,0 +1,108 @@
+/* =========================================================
+   style.css — base layout for every page
+   Layout follows the "Running" template from
+   freewebsitetemplates.com (logo + nav header, big hero with
+   a call-to-action, feature block, footer), re-styled for a
+   JDM (Japanese Domestic Market) car fan site.
+   ========================================================= */
+
+:root {
+  --paper: #f3efe6;
+  --card: #fffdf8;
+  --ink: #111111;
+  --muted: #5f5a52;
+  --line: #d8d1c3;
+  --yellow: #ffcc00;
+  --red: #e60012;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--red); }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: "Russo One", "Arial Black", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 .5em;
+}
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.jp { color: var(--red); font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: .55em; margin-left: 8px; text-transform: none; }
+
+.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+
+/* ---------- header / nav ---------- */
+header { background: var(--ink); color: #fff; border-bottom: 5px solid var(--yellow); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.brand span { font-family: "Russo One", "Arial Black", sans-serif; font-size: 1.35rem; letter-spacing: 1px; }
+.brand em { color: var(--yellow); font-style: normal; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { display: block; padding: 6px 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: 1px; }
+nav a:hover, nav a.active { background: var(--yellow); color: var(--ink); }
+
+/* ---------- inner page banner ---------- */
+.page-banner { background: var(--yellow); padding: 50px 0 34px; border-bottom: 4px solid var(--ink); }
+.page-banner h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); margin: 0; }
+.page-banner p { margin: 6px 0 0; font-weight: 700; max-width: 640px; }
+
+/* ---------- hero (index) ---------- */
+.hero { position: relative; overflow: hidden; background: var(--ink); }
+.hero img { width: 100%; height: 480px; object-fit: cover; }
+.hero .hero-text { position: absolute; inset: auto 0 36px 0; color: #fff; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); margin: 0; text-shadow: 3px 3px 0 #000; }
+.hero .sub { font-weight: 700; letter-spacing: 3px; color: var(--yellow); text-transform: uppercase; }
+
+.btn {
+  display: inline-block; margin-top: 12px; padding: 10px 22px;
+  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
+  cursor: pointer; font-family: inherit; font-size: .95rem;
+}
+.btn:hover { background: var(--red); color: #fff; }
+
+/* ---------- sections ---------- */
+section { padding: 54px 0; border-bottom: 2px solid var(--line); }
+.lead { font-size: 1.1rem; max-width: 760px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+
+.card { display: block; background: var(--card); border: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 2px solid var(--ink); }
+.card .card-body { padding: 14px 16px 18px; }
+.card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tag { display: inline-block; background: var(--ink); color: var(--yellow); font-size: .75rem; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; margin-bottom: 8px; text-transform: uppercase; }
+
+/* spec table on Legends page */
+.legend { display: grid; grid-template-columns: 300px 1fr; gap: 26px; padding: 28px 0; border-bottom: 2px dashed var(--line); }
+.legend:last-child { border-bottom: 0; }
+.legend img { border: 2px solid var(--ink); }
+.specs { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .95rem; }
+.specs th, .specs td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.specs th { width: 38%; color: var(--muted); font-weight: 700; }
+@media (max-width: 680px) { .legend { grid-template-columns: 1fr; } }
+
+/* contact form */
+form.fan { display: grid; gap: 10px; max-width: 560px; }
+form.fan label { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: 1px; }
+form.fan input, form.fan select, form.fan textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--ink); background: var(--card); font: inherit; }
+form.fan button { justify-self: start; }
+.notice { padding: 12px 14px; border-left: 5px solid var(--red); background: var(--card); }
+
+/* ---------- footer (every page) ---------- */
+footer { background: var(--ink); color: #cfc9bd; padding: 26px 0 34px; font-size: .9rem; border-top: 5px solid var(--yellow); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .student { color: #fff; }
+footer .student strong { color: var(--yellow); }

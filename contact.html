@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paddock Mail | JDM Legends</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="Site logo"><span>JDM <em>Legends</em></span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">What is JDM</a></li>
+          <li><a href="legends.html">Legends</a></li>
+          <li><a href="blog.html">Garage Notes</a></li>
+          <li><a class="active" href="contact.html">Paddock Mail</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="wrap">
+      <h1>Paddock Mail</h1>
+      <p>Which JDM car is your favourite? Vote below.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap grid-2">
+      <form class="fan" id="voteForm">
+        <label for="vname">Your name</label>
+        <input id="vname" type="text" required>
+        <label for="vcar">Favourite car</label>
+        <select id="vcar"><option>Toyota AE86</option><option>Mazda RX-7</option><option>Honda NSX</option><option>Toyota Supra</option><option>Nissan Skyline GT-R</option></select>
+        <label for="vmsg">Why?</label>
+        <textarea id="vmsg" rows="4"></textarea>
+        <button class="btn" type="submit">Send vote</button>
+        <p class="notice" id="thanks" hidden></p>
+        <p style="font-size:.85rem;color:var(--muted)">This form is just for fun: votes are not saved anywhere.</p>
+      </form>
+      <img src="images/car-black.svg" alt="Black coupe drawing" style="border:2px solid #111">
+    </div>
+  </section>
+
+  <!-- Requirement (b): student ID and name in the footer of every page -->
+  <footer>
+    <div class="wrap">
+      <span class="student">Student ID: <strong>YOUR-ID</strong> · Name: <strong>YOUR NAME</strong></span>
+      <span>Fan site made for a class project. All car pictures are my own drawings.</span>
+    </div>
+  </footer>
+  <script>
+    // No server on a static site, so the form only shows a thank-you message.
+    document.getElementById("voteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = document.getElementById("thanks");
+      t.textContent = "Thanks, " + document.getElementById("vname").value + "! One more vote for the " + document.getElementById("vcar").value + ".";
+      t.hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>

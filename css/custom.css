@@ -1,0 +1,94 @@
+/* =========================================================
+   custom.css — NEW CSS I ADDED (loaded on index.html only)
+   Requirement (d): every rule below is new, and each one is
+   listed in the "CSS I added" section of the top page.
+   ========================================================= */
+
+/* NEW 1 — checkered-flag banner linking to the original template */
+.template-link {
+  display: block; text-align: center; padding: 14px 16px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%),
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  text-decoration: none; word-break: break-word;
+}
+.template-link span { background: #ffcc00; color: #111; padding: 4px 10px; font-weight: 700; border: 2px solid #111; display: inline-block; }
+.template-link:hover span { background: #e60012; color: #fff; }
+
+/* NEW 2 — moving speed lines over the hero image */
+.speed-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 120px, rgba(255,255,255,.18) 120px 124px, rgba(255,255,255,0) 124px 260px);
+  background-size: 260px 100%;
+  animation: rush .6s linear infinite;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
+}
+@keyframes rush { from { background-position: 0 0; } to { background-position: -260px 0; } }
+
+/* NEW 3 — slanted "racing" title block in the hero */
+.slant { display: inline-block; background: #e60012; padding: 4px 22px 8px; transform: skewX(-12deg); }
+.slant > span { display: inline-block; transform: skewX(12deg); }
+
+/* NEW 4 — car cards "drive in" on hover: lift, yellow shadow, car slides right */
+.card.drive { transition: transform .25s ease, box-shadow .25s ease; overflow: hidden; }
+.card.drive img { transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.card.drive:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 #ffcc00, 8px 8px 0 2px #111; }
+.card.drive:hover img { transform: translateX(14px) scale(1.04); }
+
+/* NEW 5 — yellow text highlight + red scrollbar on the top page */
+::selection { background: #ffcc00; color: #111; }
+html { scrollbar-color: #e60012 #111; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #e60012; }
+
+/* NEW 6 — tachometer gauge that the JS function moves */
+.dyno { background: #111; color: #f3efe6; border: 3px solid #111; box-shadow: 10px 10px 0 #ffcc00; padding: 24px; }
+.dyno h2 { color: #fff; }
+.dyno-grid { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: center; }
+@media (max-width: 720px) { .dyno-grid { grid-template-columns: 1fr; } }
+.dyno-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 12px 0; }
+.dyno-form label { display: grid; gap: 4px; font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; color: #cfc9bd; }
+.dyno-form input { width: 120px; padding: 9px 10px; border: 2px solid #ffcc00; background: #1c1c1c; color: #fff; font: inherit; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { cursor: pointer; font: inherit; font-size: .8rem; padding: 4px 10px; background: transparent; color: #ffcc00; border: 1px solid #ffcc00; }
+.presets button:hover { background: #ffcc00; color: #111; }
+.result { min-height: 3em; margin-top: 12px; font-size: 1.05rem; }
+.result b { color: #ffcc00; font-size: 1.5rem; }
+.result .err { color: #ff6b6b; }
+
+.gauge {
+  --angle: -120deg;
+  position: relative; width: 220px; aspect-ratio: 1; border-radius: 50%; margin: 0 auto;
+  background:
+    radial-gradient(circle, #111 0 56%, transparent 57%),
+    conic-gradient(from -120deg, #f3efe6 0 180deg, #e60012 180deg 240deg, transparent 240deg);
+  border: 4px solid #333;
+}
+.gauge .needle {
+  position: absolute; left: 50%; bottom: 50%; width: 5px; height: 46%; margin-left: -2.5px;
+  background: #ffcc00; border-radius: 3px; transform-origin: 50% 100%;
+  transform: rotate(var(--angle)); transition: transform 1.2s cubic-bezier(.2,1.4,.4,1);
+}
+.gauge .hub { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #ffcc00; }
+.gauge .label { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-size: .75rem; color: #aaa; letter-spacing: 1px; }
+
+/* "CSS I added" list */
+.css-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.css-showcase .item { background: #fffdf8; border: 2px dashed #e60012; padding: 14px 16px; }
+.css-showcase .item b { font-family: "Russo One", "Arial Black", sans-serif; font-weight: 400; text-transform: uppercase; }
+.css-showcase code { color: #e60012; font-size: .85rem; }
+
+/* welcome pop-up (built by js/welcome.js) */
+.welcome-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(17,17,17,.82); display: flex; align-items: center; justify-content: center; padding: 16px; animation: pop-bg .3s ease; }
+.welcome-box { width: 100%; max-width: 430px; background: #ffcc00; color: #111; border: 4px solid #111; box-shadow: 12px 12px 0 #e60012; padding: 28px 24px; text-align: center; animation: pop-in .45s cubic-bezier(.2,1.5,.4,1); }
+.welcome-box h2 { font-size: 2.2rem; margin: 0 0 6px; }
+.welcome-box .jp { display: block; margin: 0 0 4px; font-size: 1.1rem; }
+.welcome-box .btn { background: #111; color: #ffcc00; }
+.welcome-box .btn:hover { background: #e60012; color: #fff; }
+@keyframes pop-bg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { transform: scale(.6) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }

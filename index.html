@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JDM Legends | Japanese Sports Car Fan Site</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- NEW CSS added only for the top page (requirement d) -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <!-- Requirement (e): easy-to-see link to the ORIGINAL template page -->
+  <a class="template-link" href="https://freewebsitetemplates.com/preview/running/index.html" target="_blank" rel="noopener">
+    <span>🏁 ORIGINAL TEMPLATE I STARTED FROM: "Running" — https://freewebsitetemplates.com/preview/running/index.html</span>
+  </a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="Site logo"><span>JDM <em>Legends</em></span></a>
+      <nav>
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="about.html">What is JDM</a></li>
+          <li><a href="legends.html">Legends</a></li>
+          <li><a href="blog.html">Garage Notes</a></li>
+          <li><a href="contact.html">Paddock Mail</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img src="images/hero-touge.svg" alt="A white sports car on a mountain road at sunset">
+    <div class="speed-lines"></div>
+    <div class="hero-text">
+      <div class="wrap">
+        <div class="sub">Japanese Domestic Market · 日本の名車</div>
+        <h1><span class="slant"><span>Born in Japan</span></span><br>Built to drive</h1>
+        <a class="btn" href="legends.html">Meet the legends</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Requirement (c): my own JS function, right under the hero -->
+  <section>
+    <div class="wrap">
+      <div class="dyno">
+        <h2>Quarter-Mile Calculator <span class="jp">JS function</span></h2>
+        <p>How fast would a car run the 1/4 mile (402 m)? Type its power and weight, or tap a legend below. My JavaScript function <code>estimateQuarterMile()</code> works it out with the Hale drag-racing formula and moves the rev needle.</p>
+        <div class="dyno-grid">
+          <div>
+            <div class="presets">
+              <button type="button" data-name="Toyota AE86" data-hp="128" data-kg="940">AE86</button>
+              <button type="button" data-name="Mazda RX-7 (FD)" data-hp="276" data-kg="1280">RX-7 FD</button>
+              <button type="button" data-name="Honda NSX" data-hp="276" data-kg="1350">NSX</button>
+              <button type="button" data-name="Toyota Supra (A80)" data-hp="276" data-kg="1510">Supra</button>
+              <button type="button" data-name="Nissan Skyline GT-R (R34)" data-hp="276" data-kg="1560">GT-R R34</button>
+            </div>
+            <div class="dyno-form">
+              <label>Car name <input id="carName" type="text" placeholder="My dream car"></label>
+              <label>Power (hp) <input id="carHp" type="number" value="276" min="1"></label>
+              <label>Weight (kg) <input id="carKg" type="number" value="1510" min="1"></label>
+              <button id="calcBtn" class="btn" type="button">Launch!</button>
+            </div>
+            <div id="result" class="result" aria-live="polite">Press "Launch!" to see the result.</div>
+          </div>
+          <div class="gauge" id="gauge"><div class="needle"></div><div class="hub"></div><div class="label">HP PER TONNE</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The Legends <span class="jp">伝説</span></h2>
+      <div class="grid-3">
+        <a class="card drive" href="legends.html">
+          <img src="images/car-blue.svg" alt="Blue sports coupe drawing">
+          <div class="card-body"><span class="tag">Nissan</span><h3>Skyline GT-R R34</h3><p>All-wheel drive, twin turbos and a famous straight-six.</p></div>
+        </a>
+        <a class="card drive" href="legends.html">
+          <img src="images/car-orange.svg" alt="Orange sports coupe drawing">
+          <div class="card-body"><span class="tag">Toyota</span><h3>Supra A80</h3><p>The 2JZ engine that tuners still love to push to the limit.</p></div>
+        </a>
+        <a class="card drive" href="legends.html">
+          <img src="images/car-red.svg" alt="Red sports car drawing">
+          <div class="card-body"><span class="tag">Mazda</span><h3>RX-7 FD</h3><p>A tiny rotary engine and one of the prettiest shapes ever.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-2">
+      <div>
+        <h2>Why JDM? <span class="jp">なぜ</span></h2>
+        <p class="lead">In the 90s, Japanese car makers were in a race to build the best sports car in the world. They gave us turbocharged straight-sixes, rotary engines and race-car tech in cars that normal people could buy. Thanks to video games, movies and anime, those cars became heroes for a whole generation, including me.</p>
+        <a class="btn" href="about.html">Read more</a>
+      </div>
+      <img src="images/tacho.svg" alt="Tachometer with a red line at 9000 rpm" style="border:2px solid #111">
+    </div>
+  </section>
+
+  <!-- Requirement (d): what CSS I added, shown clearly -->
+  <section>
+    <div class="wrap">
+      <h2>CSS I added on this page <span class="jp">新しいCSS</span></h2>
+      <p>All of these rules are new and live in <code>css/custom.css</code>, which is loaded only on this top page.</p>
+      <div class="css-showcase">
+        <div class="item"><b>1 · Checkered banner</b><p>The checkered-flag bar at the very top that links to the original template.</p><code>.template-link</code></div>
+        <div class="item"><b>2 · Speed lines</b><p>The white lines rushing across the hero picture.</p><code>.speed-lines + @keyframes rush</code></div>
+        <div class="item"><b>3 · Slanted title</b><p>The red, tilted "Born in Japan" block in the hero.</p><code>.slant { transform: skewX() }</code></div>
+        <div class="item"><b>4 · Drive-in hover</b><p>Hover a Legends card: it lifts with a yellow shadow and the car rolls forward.</p><code>.card.drive:hover</code></div>
+        <div class="item"><b>5 · Rev gauge</b><p>The round tachometer next to the calculator, made only with CSS; JS just turns the needle.</p><code>.gauge, conic-gradient</code></div>
+        <div class="item"><b>6 · Yellow highlight &amp; pop-up</b><p>Select any text, look at the red scrollbar, or reload to see the pop-up bounce in.</p><code>::selection, .welcome-box</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirement (b): student ID and name in the footer of every page -->
+  <footer>
+    <div class="wrap">
+      <span class="student">Student ID: <strong>YOUR-ID</strong> · Name: <strong>YOUR NAME</strong></span>
+      <span>Fan site made for a class project. All car pictures are my own drawings.</span>
+    </div>
+  </footer>
+  <script src="js/quartermile.js"></script>
+  <script src="js/welcome.js"></script>
+</body>
+</html>
